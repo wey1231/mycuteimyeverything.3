@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bizim Wiki Sayfamız</title>
+    <style>
+        /* Sade Yeşil & Mavi 90'lar Wiki Stili */
+        body {
+            background-color: #e6f2f5; /* Açık buz mavisi */
+            color: #1a2e2b;            /* Koyu çam/arduvaz metin */
+            font-family: "Times New Roman", Times, serif;
+            margin: 0;
+            padding: 15px;
+            line-height: 1.5;
+        }
+
+        /* Arka plan kar simülasyonu */
+        #karCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Ana Wiki Sayfa Kutusu */
+        .wiki-sayfa {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 1px solid #6b9e96; /* Yeşil-mavi ince kenarlık */
+            padding: 20px 25px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin: 0 0 4px 0;
+            font-weight: normal;
+            color: #163a35;
+        }
+
+        h2 {
+            font-size: 19px;
+            font-weight: normal;
+            border-bottom: 1px solid #8ab8b0;
+            padding-bottom: 3px;
+            margin-top: 25px;
+            color: #1d4d46;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #8ab8b0;
+            margin: 10px 0 18px 0;
+        }
+
+        a {
+            color: #0055aa;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* Klasik Sağ Üst Wiki Bilgi Kutusu (Infobox) */
+        .infobox {
+            float: right;
+            width: 240px;
+            margin: 0 0 15px 20px;
+            border: 1px solid #6b9e96;
+            background-color: #f3f9f8;
+            font-size: 13px;
+            border-collapse: collapse;
+        }
+
+        .infobox th {
+            background-color: #cbe3df;
+            color: #163a35;
+            padding: 6px;
+            border-bottom: 1px solid #6b9e96;
+            text-align: center;
+        }
+
+        .infobox td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #dcebe8;
+        }
+
+        /* Fotoğraf Kutuları */
+        .galeri {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .foto-kutu {
+            width: 220px;
+            border: 1px solid #6b9e96;
+            background-color: #f6fbfa;
+            padding: 6px;
+            font-size: 13px;
+        }
+
+        .foto-kutu img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+            border: 1px solid #b5d1cc;
+            cursor: pointer;
+            margin-bottom: 6px;
+        }
+
+        /* Basit Fotoğraf Büyütme Ekranı */
+        #buyukFotoAlani {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(230, 242, 245, 0.92);
+            z-index: 10;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        #buyukFotoAlani img {
+            max-width: 90%;
+            max-height: 75vh;
+            border: 2px solid #5c8d89;
+            background: #fff;
+            padding: 5px;
+        }
+
+        .alt-bilgi {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 12px;
+            color: #466b65;
+            margin-top: 15px;
+        }
+
+        /* Mobil Uyum */
+        @media (max-width: 600px) {
+            .infobox {
+                float: none;
+                width: 100%;
+                margin: 0 0 15px 0;
+            }
+            .foto-kutu {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Arka Plan Kar Tanesi Canvas -->
+    <canvas id="karCanvas"></canvas>
+
+    <!-- Ana Wiki Sayfası -->
+    <div class="wiki-sayfa">
+
+        <!-- Üst Küçük Wiki Çubuğu -->
+        <div style="text-align: right; font-size: 12px; font-family: 'Courier New', monospace; margin-bottom: 8px;">
+            [ <a id="karLink" onclick="karDegistir()">kar yağışını durdur</a> ]
+        </div>
+
+        <!-- ==========================================================
+             1. BURAYI DEĞİŞTİR: SAYFA BAŞLIĞI VE KISA GİRİŞ YAZISI
+             ========================================================== -->
+        <h1>ASKIMM IKIMIZIN HATIRALARII VE SANA KARSI HISSETTIKLEYIM</h1>
+        <div style="font-size: 12px; color: #466b65;">AND MEE :3 • MY BOYWIFEY:3</div>
+        <hr>
+
+        <!-- Klasik Wiki Sağ Bilgi Kutusu -->
+        <table class="infobox">
+            <tr>
+                <th colspan="2">ASKIMLA BEN &gt;-&lt;</th>
+            </tr>
+            <tr>
+                <td><b>İsimler:</b></td>
+                <!-- BURAYI DEĞİŞTİR: İsimleriniz -->
+                <td>EMIYCIK &amp;AYAZCIKK</td>
+            </tr>
+            <tr>
+                <td><b>Başlangıç:</b></td>
+                <!-- BURAYI DEĞİŞTİR: Tanışma tarihiniz -->
+                <td>4 Aralik 2025</td>
+            </tr>
+            <tr>
+                <td><b>Geçen Süre:</b></td>
+                <td><span id="gunSayaci">...</span> gün</td>
+            </tr>
+        </table>
+
+        <p>
+            Askimm bu sayfayı sana olan sevgimi icimdeki alev alev olsan askimi soylemek icin yapiorumm SUAN SENII HERSEYDEN COK SEBIOM HIIIC BIRAKMICAMM
+        
+        </p>
+
+        <div style="clear: both;"></div>
+
+        <!-- ==========================================================
+             2. BURAYI DEĞİŞTİR: FOTOĞRAFLAR VE ALT NOTLARI
+             GitHub'a yüklediğin fotoğrafların adını (örn: foto1.jpg)
+             src="..." kısmına yazman yeterlidir.
+             ========================================================== -->
+        <h2>WAAWAWAW BIZZ ASKIM</h2>
+
+        <div class="galeri">
+            <!-- Fotoğraf 1 -->
+            <div class="foto-kutu">
+                <img src="https://placehold.co/400x300/dceef2/1a2e2b?text=Foto+1" 
+                     alt="Anı 1" 
+                     onclick="fotoAc(this.src, 'ASKIM YUURII YANII SENN :3 senn daha tatlisinn TwT')">
+                <div>ASKIM YUURII YANII SENN :3 senn daha tatlisinn TwT</div>
+            </div>
+
+            <!-- Fotoğraf 2 -->
+            <div class="foto-kutu">
+                <img src="https://placehold.co/400x300/d9eee8/1a2e2b?text=Foto+2" 
+                     alt="Anı 2" 
+                     onclick="fotoAc(this.src, 'BUDAA BEN OLUOM CHITOO YANI SIYAH SACLII BTW BU DAAHA IYII YUURIDEN:3')">
+                <div>BUDAA BEN OLUOM CHITOO YANI SIYAH SACLII BTW BU DAAHA IYII YUURIDEN:3</div>
+            </div>
+
+            <!-- Fotoğraf 3 -->
+            <div class="foto-kutu">
+                <img src="https://placehold.co/400x300/e1eff5/1a2e2b?text=Foto+3" 
+                     alt="Anı 3" 
+                     onclick="fotoAc(this.src, 'BUDA IKIMIZ GEL BUYAYA MWUAHMWAUHAWMAWUHAWMAWAYHAHAWH')">
+                <div>BUDA IKIMIZ GEL BUYAYA MWUAHMWAUHAWMAWUHAWMAWAYHAHAWH</div>
+            </div>
+        </div>
+
+        <!-- ==========================================================
+             3. BURAYI DEĞİŞTİR: SEVGİLİNE NOTUN / MEKTUBUN
+             ========================================================== -->
+        <h2>sana olan duygularım bebemm</h2>
+        <p>
+            Canim askim<br><br>
+            Sey bu site icin elimden geleni yaptım cok da iyi olmasada sana olan askimi belirtmek istedim iyiki karsilasmısız iyiki bana yazmısın askim biliyorum bir suru guvensizlik yasadin anliyorum hepsi gececek sana sırıl sıklam asigim kimseyi bu akadar sevemem cani bebem sekeyim tatlı bebisim seni herseyden cok sebiom MWAAHHMWAHAWMAWHAWHMHAW mleemmlemeem bu dunyadaki butun herkes birlesse askima olan sevgime yaklasamaz seni cok ama cok seviyorum asla bırakmıcam asla.
+            asla aldatmıcam seni askim MWAUWAHAWMAWUAWHAWMAWWWH dayanamadimm :3 OPMEK ISTIOMM TwT
+        </p>
+
+        <hr>
+        <div class="alt-bilgi">
+            WEYIEPTENN ASKIMAA MWUAAH:3
+        </div>
+
+    </div>
+
+    <!-- Fotoğraf Büyütme Kutusu -->
+    <div id="buyukFotoAlani" onclick="this.style.display='none'">
+        <div style="margin-bottom: 10px; font-family: 'Courier New', monospace; font-size: 13px;">
+            [ <a onclick="document.getElementById('buyukFotoAlani').style.display='none'">kapat</a> ]
+        </div>
+        <img id="buyukResim" src="" alt="Büyük Fotoğraf">
+        <p id="buyukAciklama" style="margin-top: 10px; font-weight: bold;"></p>
+    </div>
+
+    <script>
+        /* ==========================================================
+           4. BURAYI DEĞİŞTİR: TANIŞMA TARİHİNİZ (YIL-AY-GÜN)
+           ========================================================== */
+        const baslangicTarihi = "2026-12-04";
+
+        // Gün sayacını hesapla
+        const baslangic = new Date(baslangicTarihi);
+        const bugun = new Date();
+        const gecenGun = Math.max(0, Math.floor((bugun - baslangic) / (1000 * 60 * 60 * 24)));
+        document.getElementById("gunSayaci").textContent = gecenGun;
+
+        // Fotoğraf büyütme fonksiyonu
+        function fotoAc(resimYolu, aciklama) {
+            document.getElementById("buyukResim").src = resimYolu;
+            document.getElementById("buyukAciklama").textContent = aciklama;
+            document.getElementById("buyukFotoAlani").style.display = "block";
+        }
+
+        // Basit Arka Plan Kar Tanesi Simülasyonu
+        const canvas = document.getElementById("karCanvas");
+        const ctx = canvas.getContext("2d");
+        let karYagiyor = true;
+        let karTaneleri = [];
+
+        function boyutAyarla() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", boyutAyarla);
+        boyutAyarla();
+
+        // 45 adet sade kar tanesi oluştur
+        for (let i = 0; i < 45; i++) {
+            karTaneleri.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                hiz: Math.random() * 0.8 + 0.3,
+                boyut: Math.random() * 10 + 10
+            });
+        }
+
+        function karCiz() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (karYagiyor) {
+                ctx.fillStyle = "#8cb8c2";
+                for (let k of karTaneleri) {
+                    ctx.font = k.boyut + "px monospace";
+                    ctx.fillText("❄", k.x, k.y);
+                    k.y += k.hiz;
+                    k.x += Math.sin(k.y * 0.02) * 0.3;
+                    if (k.y > canvas.height) {
+                        k.y = -15;
+                        k.x = Math.random() * canvas.width;
+                    }
+                }
+            }
+            requestAnimationFrame(karCiz);
+        }
+        karCiz();
+
+        function karDegistir() {
+            karYagiyor = !karYagiyor;
+            document.getElementById("karLink").textContent = karYagiyor ? "kar yağışını durdur" : "kar yağışını başlat";
+        }
+    </script>
+</body>
+</html>
