@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bizim Wiki Sayfamız</title>
     <style>
-        /* Sade Yeşil & Mavi 90'lar Wiki Stili */
+        //
         body {
-            background-color: #e6f2f5; /* Açık buz mavisi */
-            color: #1a2e2b;            /* Koyu çam/arduvaz metin */
+            background-color: #e6f2f5; /* /
+            color: #1a2e2b;            /*  */
             font-family: "Times New Roman", Times, serif;
             margin: 0;
             padding: 15px;
             line-height: 1.5;
         }
 
-        /* Arka plan kar simülasyonu */
+        
         #karCanvas {
             position: fixed;
             top: 0;
@@ -26,7 +26,7 @@
             z-index: 0;
         }
 
-        /* Ana Wiki Sayfa Kutusu */
+        
         .wiki-sayfa {
             position: relative;
             z-index: 1;
@@ -65,7 +65,7 @@
             cursor: pointer;
         }
 
-        /* Klasik Sağ Üst Wiki Bilgi Kutusu (Infobox) */
+        /
         .infobox {
             float: right;
             width: 240px;
@@ -115,7 +115,7 @@
             margin-bottom: 6px;
         }
 
-        /* Basit Fotoğraf Büyütme Ekranı */
+        /
         #buyukFotoAlani {
             display: none;
             position: fixed;
@@ -141,7 +141,7 @@
             margin-top: 15px;
         }
 
-        /* Mobil Uyum */
+       
         @media (max-width: 600px) {
             .infobox {
                 float: none;
@@ -156,37 +156,35 @@
 </head>
 <body>
 
-    <!-- Arka Plan Kar Tanesi Canvas -->
+    
     <canvas id="karCanvas"></canvas>
 
-    <!-- Ana Wiki Sayfası -->
+    
     <div class="wiki-sayfa">
 
-        <!-- Üst Küçük Wiki Çubuğu -->
+       
         <div style="text-align: right; font-size: 12px; font-family: 'Courier New', monospace; margin-bottom: 8px;">
             [ <a id="karLink" onclick="karDegistir()">kar yağışını durdur</a> ]
         </div>
 
-        <!-- ==========================================================
-             1. BURAYI DEĞİŞTİR: SAYFA BAŞLIĞI VE KISA GİRİŞ YAZISI
-             ========================================================== -->
+       
         <h1>ASKIMM IKIMIZIN HATIRALARII VE SANA KARSI HISSETTIKLEYIM</h1>
         <div style="font-size: 12px; color: #466b65;">AND MEE :3 • MY BOYWIFEY:3</div>
         <hr>
 
-        <!-- Klasik Wiki Sağ Bilgi Kutusu -->
+        
         <table class="infobox">
             <tr>
                 <th colspan="2">ASKIMLA BEN &gt;-&lt;</th>
             </tr>
             <tr>
                 <td><b>İsimler:</b></td>
-                <!-- BURAYI DEĞİŞTİR: İsimleriniz -->
+                
                 <td>EMIYCIK &amp;AYAZCIKK</td>
             </tr>
             <tr>
                 <td><b>Başlangıç:</b></td>
-                <!-- BURAYI DEĞİŞTİR: Tanışma tarihiniz -->
+                
                 <td>4 Aralik 2025</td>
             </tr>
             <tr>
@@ -202,15 +200,11 @@
 
         <div style="clear: both;"></div>
 
-        <!-- ==========================================================
-             2. BURAYI DEĞİŞTİR: FOTOĞRAFLAR VE ALT NOTLARI
-             GitHub'a yüklediğin fotoğrafların adını (örn: foto1.jpg)
-             src="..." kısmına yazman yeterlidir.
-             ========================================================== -->
+        
         <h2>WAAWAWAW BIZZ ASKIM</h2>
 
         <div class="galeri">
-            <!-- Fotoğraf 1 -->
+            
             <div class="foto-kutu">
                 <img src="https://placehold.co/400x300/dceef2/1a2e2b?text=Foto+1" 
                      alt="Anı 1" 
@@ -218,7 +212,7 @@
                 <div>ASKIM YUURII YANII SENN :3 senn daha tatlisinn TwT</div>
             </div>
 
-            <!-- Fotoğraf 2 -->
+            
             <div class="foto-kutu">
                 <img src="https://placehold.co/400x300/d9eee8/1a2e2b?text=Foto+2" 
                      alt="Anı 2" 
@@ -226,7 +220,7 @@
                 <div>BUDAA BEN OLUOM CHITOO YANI SIYAH SACLII BTW BU DAAHA IYII YUURIDEN:3</div>
             </div>
 
-            <!-- Fotoğraf 3 -->
+            
             <div class="foto-kutu">
                 <img src="https://placehold.co/400x300/e1eff5/1a2e2b?text=Foto+3" 
                      alt="Anı 3" 
@@ -235,9 +229,7 @@
             </div>
         </div>
 
-        <!-- ==========================================================
-             3. BURAYI DEĞİŞTİR: SEVGİLİNE NOTUN / MEKTUBUN
-             ========================================================== -->
+        
         <h2>sana olan duygularım bebemm</h2>
         <p>
             Canim askim<br><br>
@@ -252,7 +244,7 @@
 
     </div>
 
-    <!-- Fotoğraf Büyütme Kutusu -->
+    <!--ASKIM KODU OKUOSAN HAWOOO:3 -->
     <div id="buyukFotoAlani" onclick="this.style.display='none'">
         <div style="margin-bottom: 10px; font-family: 'Courier New', monospace; font-size: 13px;">
             [ <a onclick="document.getElementById('buyukFotoAlani').style.display='none'">kapat</a> ]
@@ -262,25 +254,23 @@
     </div>
 
     <script>
-        /* ==========================================================
-           4. BURAYI DEĞİŞTİR: TANIŞMA TARİHİNİZ (YIL-AY-GÜN)
-           ========================================================== */
+        
         const baslangicTarihi = "2026-12-04";
 
-        // Gün sayacını hesapla
+        
         const baslangic = new Date(baslangicTarihi);
         const bugun = new Date();
         const gecenGun = Math.max(0, Math.floor((bugun - baslangic) / (1000 * 60 * 60 * 24)));
         document.getElementById("gunSayaci").textContent = gecenGun;
 
-        // Fotoğraf büyütme fonksiyonu
+       
         function fotoAc(resimYolu, aciklama) {
             document.getElementById("buyukResim").src = resimYolu;
             document.getElementById("buyukAciklama").textContent = aciklama;
             document.getElementById("buyukFotoAlani").style.display = "block";
         }
 
-        // Basit Arka Plan Kar Tanesi Simülasyonu
+        
         const canvas = document.getElementById("karCanvas");
         const ctx = canvas.getContext("2d");
         let karYagiyor = true;
