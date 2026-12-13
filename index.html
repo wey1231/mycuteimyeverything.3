@@ -5,17 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bizim Wiki Sayfamız</title>
     <style>
-        //
         body {
-            background-color: #e6f2f5; /* /
-            color: #1a2e2b;            /*  */
+            background-color: #e6f2f5;
+            color: #1a2e2b;
             font-family: "Times New Roman", Times, serif;
             margin: 0;
             padding: 15px;
             line-height: 1.5;
         }
 
-        
         #karCanvas {
             position: fixed;
             top: 0;
@@ -26,14 +24,13 @@
             z-index: 0;
         }
 
-        
         .wiki-sayfa {
             position: relative;
             z-index: 1;
             max-width: 760px;
             margin: 0 auto;
             background-color: #ffffff;
-            border: 1px solid #6b9e96; /* Yeşil-mavi ince kenarlık */
+            border: 1px solid #6b9e96;
             padding: 20px 25px;
         }
 
@@ -65,7 +62,7 @@
             cursor: pointer;
         }
 
-        /
+        /* Sağ Üst Özet Kutusu */
         .infobox {
             float: right;
             width: 240px;
@@ -115,7 +112,7 @@
             margin-bottom: 6px;
         }
 
-        /
+        /* Büyütülmüş Fotoğraf Alanı */
         #buyukFotoAlani {
             display: none;
             position: fixed;
@@ -141,7 +138,6 @@
             margin-top: 15px;
         }
 
-       
         @media (max-width: 600px) {
             .infobox {
                 float: none;
@@ -156,35 +152,28 @@
 </head>
 <body>
 
-    
     <canvas id="karCanvas"></canvas>
 
-    
     <div class="wiki-sayfa">
 
-       
         <div style="text-align: right; font-size: 12px; font-family: 'Courier New', monospace; margin-bottom: 8px;">
             [ <a id="karLink" onclick="karDegistir()">kar yağışını durdur</a> ]
         </div>
 
-       
         <h1>ASKIMM IKIMIZIN HATIRALARII VE SANA KARSI HISSETTIKLEYIM<333</h1>
         <div style="font-size: 12px; color: #466b65;">AND MEE :3 • MY BOYWIFEY:3</div>
         <hr>
 
-        
         <table class="infobox">
             <tr>
-                <th colspan="2">ASKIMLA BEN &gt;-&lt;</th>
+                <th colspan="2">ASKIMLA BEN >-<</th>
             </tr>
             <tr>
                 <td><b>İsimler:</b></td>
-                
-                <td>EMIYCIK &amp;AYAZCIKK</td>
+                <td>EMIYCIK &AYAZCIKK</td>
             </tr>
             <tr>
                 <td><b>Başlangıç:</b></td>
-                
                 <td>4 Aralik 2025</td>
             </tr>
             <tr>
@@ -195,41 +184,35 @@
 
         <p>
             Askimm bu sayfayı sana olan sevgimi icimdeki alev alev olsan askimi soylemek icin yapiorumm SUAN SENII HERSEYDEN COK SEBIOM HIIIC BIRAKMICAMM<3333
-        
         </p>
 
         <div style="clear: both;"></div>
 
-        
         <h2>WAAWAWAW BIZZ ASKIM</h2>
 
         <div class="galeri">
-            
             <div class="foto-kutu">
-                <img src="https://placehold.co/400x300/dceef2/1a2e2b?text=Foto+1" 
-                     alt="Anı 1" 
+                <img src="foto1.jpg"
+                     alt="Anı 1"
                      onclick="fotoAc(this.src, 'ASKIM YUURII YANII SENN :3 senn daha tatlisinn TwT')">
                 <div>ASKIM YUURII YANII SENN :3 senn daha tatlisinn TwT</div>
             </div>
 
-            
             <div class="foto-kutu">
-                <img src="https://placehold.co/400x300/d9eee8/1a2e2b?text=Foto+2" 
-                     alt="Anı 2" 
+                <img src="foto2.jpg"
+                     alt="Anı 2"
                      onclick="fotoAc(this.src, 'BUDAA BEN OLUOM CHITOO YANI SIYAH SACLII BTW BU DAAHA IYII YUURIDEN:3')">
                 <div>BUDAA BEN OLUOM CHITOO YANI SIYAH SACLII BTW BU DAAHA IYII YUURIDEN:3</div>
             </div>
 
-            
             <div class="foto-kutu">
-                <img src="https://placehold.co/400x300/e1eff5/1a2e2b?text=Foto+3" 
-                     alt="Anı 3" 
+                <img src="foto3.jpg"
+                     alt="Anı 3"
                      onclick="fotoAc(this.src, 'BUDA IKIMIZ GEL BUYAYA MWUAHMWAUHAWMAWUHAWMAWAYHAHAWH')">
                 <div>BUDA IKIMIZ GEL BUYAYA MWUAHMWAUHAWMAWUHAWMAWAYHAHAWH</div>
             </div>
         </div>
 
-        
         <h2>sana olan duygularım bebemm</h2>
         <p>
             Canim askim<br><br>
@@ -254,23 +237,19 @@
     </div>
 
     <script>
-        
-        const baslangicTarihi = "2026-12-04";
+        const baslangicTarihi = "2025-12-04";
 
-        
         const baslangic = new Date(baslangicTarihi);
         const bugun = new Date();
         const gecenGun = Math.max(0, Math.floor((bugun - baslangic) / (1000 * 60 * 60 * 24)));
         document.getElementById("gunSayaci").textContent = gecenGun;
 
-       
         function fotoAc(resimYolu, aciklama) {
             document.getElementById("buyukResim").src = resimYolu;
             document.getElementById("buyukAciklama").textContent = aciklama;
             document.getElementById("buyukFotoAlani").style.display = "block";
         }
 
-        
         const canvas = document.getElementById("karCanvas");
         const ctx = canvas.getContext("2d");
         let karYagiyor = true;
@@ -283,7 +262,6 @@
         window.addEventListener("resize", boyutAyarla);
         boyutAyarla();
 
-        // 45 adet sade kar tanesi oluştur
         for (let i = 0; i < 45; i++) {
             karTaneleri.push({
                 x: Math.random() * canvas.width,
